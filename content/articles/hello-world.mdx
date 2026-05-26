@@ -1,0 +1,44 @@
+---
+title: "Hello, World — Why I Started Writing"
+description: "A short intro to this writing space and how these articles are published straight from the repo."
+date: "2026-05-20"
+tags: ["Meta", "Next.js", "MDX"]
+published: false
+---
+
+Welcome to the writing section of my portfolio. This is where I'll share notes,
+deep dives, and lessons from the things I build.
+
+## How this works
+
+Each article is a single `.mdx` file in `content/articles/`. To publish a new
+one, I add a file, commit, and push — the site rebuilds automatically. No CMS,
+no database.
+
+The top of every file holds **frontmatter** — the metadata that powers the list
+page, SEO tags, and the sitemap:
+
+```yaml
+---
+title: "Your title"
+description: "One-line summary for previews and search engines."
+date: "2026-05-20"
+tags: ["Next.js", "MDX"]
+published: true
+---
+```
+
+Set `published: false` to keep a draft hidden from the site.
+
+## What MDX gives me
+
+Because these are MDX files, I get everything Markdown offers — **bold**,
+_italics_, [links](/projects), lists, and code:
+
+- Headings, lists, and quotes
+- Syntax-highlighted code blocks
+- The option to drop in React components later
+
+> Writing things down forces me to actually understand them.
+
+More to come soon.

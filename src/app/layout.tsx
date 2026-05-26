@@ -174,6 +174,7 @@ export default function RootLayout({
                   { "@type": "SiteNavigationElement", name: "About", url: "https://vincent-youmssi-portfolio.vercel.app/about" },
                   { "@type": "SiteNavigationElement", name: "Experience", url: "https://vincent-youmssi-portfolio.vercel.app/experience" },
                   { "@type": "SiteNavigationElement", name: "Projects", url: "https://vincent-youmssi-portfolio.vercel.app/projects" },
+                  { "@type": "SiteNavigationElement", name: "Articles", url: "https://vincent-youmssi-portfolio.vercel.app/articles" },
                   { "@type": "SiteNavigationElement", name: "Education", url: "https://vincent-youmssi-portfolio.vercel.app/education" },
                   { "@type": "SiteNavigationElement", name: "Certifications", url: "https://vincent-youmssi-portfolio.vercel.app/certifications" },
                   { "@type": "SiteNavigationElement", name: "Contact", url: "https://vincent-youmssi-portfolio.vercel.app/contact" },
