@@ -124,7 +124,7 @@ const en: Dictionary = {
   },
   related: "Related:",
   themeToggle: "Toggle theme",
-  languageToggle: "Passer en français",
+  languageToggle: "Change language",
 };
 
 const fr: Dictionary = {
@@ -187,7 +187,7 @@ const fr: Dictionary = {
   },
   related: "À lire aussi :",
   themeToggle: "Changer de thème",
-  languageToggle: "Switch to English",
+  languageToggle: "Changer de langue",
 };
 
 const dictionaries: Record<Lang, Dictionary> = { en, fr };
