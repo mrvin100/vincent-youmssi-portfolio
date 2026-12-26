@@ -51,7 +51,7 @@ export const resumeConfig: ResumeConfig = {
     yearsOfExperience: { en: "years of experience", fr: "ans d'expérience" },
     portfolio: { en: "Portfolio", fr: "Portfolio" },
   },
-  maxExperience: 7,
+  maxExperience: 5,
   maxProjects: 3,
   maxTechPerEntry: 10,
 };
