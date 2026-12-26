@@ -67,9 +67,16 @@ const components = {
       {...props}
     />
   ),
-  img: (props: ComponentPropsWithoutRef<"img">) => (
+  // Authors should write ![alt](src); an empty alt marks the image decorative
+  // rather than leaving screen readers to announce the file name.
+  img: ({ alt = "", ...props }: ComponentPropsWithoutRef<"img">) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className="rounded-md border border-border" loading="lazy" {...props} />
+    <img
+      alt={alt}
+      className="rounded-md border border-border"
+      loading="lazy"
+      {...props}
+    />
   ),
   table: (props: ComponentPropsWithoutRef<"table">) => (
     <div className="my-4 overflow-x-auto">
