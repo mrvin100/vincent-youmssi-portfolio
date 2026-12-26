@@ -6,22 +6,21 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
-import type { Experience } from "@/data/experience";
-import { t } from "@/lib/i18n";
+import type { ResolvedExperience } from "@/lib/resolve";
 
-export function ExperienceItem({ item }: { item: Experience }) {
+export function ExperienceItem({ item }: { item: ResolvedExperience }) {
   return (
-    <AccordionItem value={item.company + t(item.period)}>
+    <AccordionItem value={item.company + item.period}>
       <AccordionTrigger className="hover:no-underline">
         <div className="flex flex-col items-start gap-1 text-left">
           <p className="font-semibold text-foreground">
-            {t(item.role)}{" "}
+            {item.role}{" "}
             <span className="font-normal text-muted-foreground">
               @ {item.company}
             </span>
           </p>
           <p className="text-sm text-muted-foreground">
-            {t(item.period)} · {t(item.type)} · {item.location}
+            {item.period} · {item.type} · {item.location}
           </p>
         </div>
       </AccordionTrigger>
@@ -29,15 +28,15 @@ export function ExperienceItem({ item }: { item: Experience }) {
         {item.description.length > 0 && (
           <ul className="mb-3 list-inside list-disc space-y-1 text-muted-foreground">
             {item.description.map((point, i) => (
-              <li key={i}>{t(point)}</li>
+              <li key={i}>{point}</li>
             ))}
           </ul>
         )}
         {item.tech.length > 0 && (
           <div className="flex flex-wrap gap-2">
-            {item.tech.map((t) => (
-              <Badge key={t} variant="secondary">
-                {t}
+            {item.tech.map((tech) => (
+              <Badge key={tech} variant="secondary">
+                {tech}
               </Badge>
             ))}
           </div>

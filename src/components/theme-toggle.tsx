@@ -4,7 +4,7 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   const { setTheme, resolvedTheme } = useTheme();
 
   // The rendered markup deliberately does not depend on the resolved theme:
@@ -21,7 +21,7 @@ export function ThemeToggle() {
     >
       <Sun className="hidden h-4 w-4 dark:block" />
       <Moon className="h-4 w-4 dark:hidden" />
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{label}</span>
     </Button>
   );
 }

@@ -5,38 +5,42 @@ import { Badge } from "@/components/ui/badge";
 import { ArticleActions } from "@/components/article-actions";
 import { MdxContent } from "@/components/mdx-content";
 import { getArticle, getArticleSlugs } from "@/lib/articles";
-import { personal } from "@/data/personal";
+import { personal, SITE_URL } from "@/data/personal";
 import { ROUTES } from "@/data/routes";
+import { getDictionary } from "@/data/ui";
+import { LANGS, localizedPath, toLang } from "@/lib/i18n";
+import { languageAlternates } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
-const baseUrl = "https://vincent-youmssi-portfolio.vercel.app";
-
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 };
 
 export function generateStaticParams() {
-  return getArticleSlugs().map((slug) => ({ slug }));
+  return LANGS.flatMap((lang) =>
+    getArticleSlugs().map((slug) => ({ lang, slug })),
+  );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang: rawLang, slug } = await params;
+  const lang = toLang(rawLang);
   const article = getArticle(slug);
 
   if (!article) return {};
 
+  const url = `${SITE_URL}${localizedPath(`${ROUTES.ARTICLES}/${slug}`, lang)}`;
+
   return {
     title: article.title,
     description: article.description,
-    alternates: {
-      canonical: `${ROUTES.ARTICLES}/${slug}`,
-    },
+    alternates: languageAlternates(`${ROUTES.ARTICLES}/${slug}`),
     openGraph: {
       type: "article",
       title: article.title,
       description: article.description,
       publishedTime: article.date,
-      url: `${baseUrl}${ROUTES.ARTICLES}/${slug}`,
+      url,
       authors: [personal.name],
       tags: article.tags,
     },
@@ -49,27 +53,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { slug } = await params;
+  const { lang: rawLang, slug } = await params;
+  const lang = toLang(rawLang);
+  const dict = getDictionary(lang);
   const article = getArticle(slug);
 
   if (!article) notFound();
+
+  const url = `${SITE_URL}${localizedPath(`${ROUTES.ARTICLES}/${slug}`, lang)}`;
 
   return (
     <article className="space-y-8">
       <header className="space-y-3">
         <Link
-          href={ROUTES.ARTICLES}
+          href={localizedPath(ROUTES.ARTICLES, lang)}
           className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
-          ← Articles
+          ← {dict.articles.title}
         </Link>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           {article.title}
         </h1>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <time dateTime={article.date}>{formatDate(article.date)}</time>
+          <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
           <span className="text-muted-foreground/40">·</span>
-          <span>{article.readingTime}</span>
+          <span>{dict.articles.readingTime(article.readingMinutes)}</span>
         </div>
         {article.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
@@ -84,9 +92,13 @@ export default async function ArticlePage({ params }: Props) {
           title={article.title}
           description={article.description}
           slug={slug}
+          lang={lang}
+          shareLabel={dict.articles.share}
+          copiedLabel={dict.articles.linkCopied}
         />
       </header>
 
+      {/* Article bodies are written in English in both locales. */}
       <MdxContent source={article.content} />
 
       <script
@@ -100,8 +112,9 @@ export default async function ArticlePage({ params }: Props) {
             datePublished: article.date,
             author: { "@type": "Person", name: personal.name },
             keywords: article.tags.join(", "),
-            url: `${baseUrl}${ROUTES.ARTICLES}/${slug}`,
-            mainEntityOfPage: `${baseUrl}${ROUTES.ARTICLES}/${slug}`,
+            inLanguage: "en",
+            url,
+            mainEntityOfPage: url,
           }),
         }}
       />

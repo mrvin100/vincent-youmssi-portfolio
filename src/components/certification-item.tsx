@@ -5,12 +5,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { CertificationGroup } from "@/data/certifications";
-import { t } from "@/lib/i18n";
+import type { ResolvedCertificationGroup } from "@/lib/resolve";
 
-export function CertificationGroupItem({ group }: { group: CertificationGroup }) {
-  const count = group.certifications.length;
-
+export function CertificationGroupItem({
+  group,
+  verifyLabel,
+}: {
+  group: ResolvedCertificationGroup;
+  verifyLabel: string;
+}) {
   return (
     <AccordionItem value={group.trainer}>
       <AccordionTrigger className="hover:no-underline">
@@ -18,7 +21,7 @@ export function CertificationGroupItem({ group }: { group: CertificationGroup })
           <p className="font-semibold text-foreground">{group.trainer}</p>
           <div className="flex items-center gap-2">
             <p className="text-sm text-muted-foreground">
-              {count} {count === 1 ? "certificate" : "certificates"}
+              {group.countLabel}
             </p>
             {group.url && (
               <a
@@ -28,7 +31,7 @@ export function CertificationGroupItem({ group }: { group: CertificationGroup })
                 className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
                 onClick={(e) => e.stopPropagation()}
               >
-                Verify
+                {verifyLabel}
               </a>
             )}
           </div>
@@ -49,12 +52,12 @@ export function CertificationGroupItem({ group }: { group: CertificationGroup })
                     rel="noopener noreferrer"
                     className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
                   >
-                    Verify
+                    {verifyLabel}
                   </a>
                 )}
               </div>
               {cert.summary && (
-                <p className="text-sm text-muted-foreground">{t(cert.summary)}</p>
+                <p className="text-sm text-muted-foreground">{cert.summary}</p>
               )}
               {cert.demoUrl && (
                 <a

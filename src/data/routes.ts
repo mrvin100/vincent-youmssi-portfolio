@@ -1,3 +1,5 @@
+import type { Dictionary } from "@/data/ui";
+
 export const ROUTES = {
   HOME: "/",
   ABOUT: "/about",
@@ -9,25 +11,31 @@ export const ROUTES = {
   CONTACT: "/contact",
 } as const;
 
-export const NAV_LINKS = [
-  { href: ROUTES.HOME, label: "Home" },
-  { href: ROUTES.ABOUT, label: "About" },
-  { href: ROUTES.EXPERIENCE, label: "Experience" },
-  { href: ROUTES.PROJECTS, label: "Projects" },
-  { href: ROUTES.ARTICLES, label: "Articles" },
-  { href: ROUTES.EDUCATION, label: "Education" },
-  { href: ROUTES.CONTACT, label: "Contact" },
-] as const;
+export type RouteKey = keyof Dictionary["nav"];
 
-export const HOME_NAV_ITEMS = [
-  { href: ROUTES.ABOUT, label: "About me" },
-  { href: ROUTES.EXPERIENCE, label: "Work experience" },
-  { href: ROUTES.PROJECTS, label: "Projects" },
-  { href: ROUTES.ARTICLES, label: "Articles" },
-  { href: ROUTES.EDUCATION, label: "Education" },
-  { href: ROUTES.CERTIFICATIONS, label: "Certifications" },
-  { href: ROUTES.CONTACT, label: "Get in touch" },
-] as const;
+/** The home page links to every other page, never to itself. */
+export type HomeKey = keyof Dictionary["home"];
+
+/** Labels come from the dictionary, so a route is named once per language. */
+export const NAV_LINKS: { href: string; key: RouteKey }[] = [
+  { href: ROUTES.HOME, key: "home" },
+  { href: ROUTES.ABOUT, key: "about" },
+  { href: ROUTES.EXPERIENCE, key: "experience" },
+  { href: ROUTES.PROJECTS, key: "projects" },
+  { href: ROUTES.ARTICLES, key: "articles" },
+  { href: ROUTES.EDUCATION, key: "education" },
+  { href: ROUTES.CONTACT, key: "contact" },
+];
+
+export const HOME_NAV_ITEMS: { href: string; key: HomeKey }[] = [
+  { href: ROUTES.ABOUT, key: "about" },
+  { href: ROUTES.EXPERIENCE, key: "experience" },
+  { href: ROUTES.PROJECTS, key: "projects" },
+  { href: ROUTES.ARTICLES, key: "articles" },
+  { href: ROUTES.EDUCATION, key: "education" },
+  { href: ROUTES.CERTIFICATIONS, key: "certifications" },
+  { href: ROUTES.CONTACT, key: "contact" },
+];
 
 export const SITEMAP_ROUTES = [
   ROUTES.HOME,

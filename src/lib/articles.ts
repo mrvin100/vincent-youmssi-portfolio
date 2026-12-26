@@ -12,7 +12,8 @@ export interface ArticleMeta {
   /** ISO date string. */
   date: string;
   tags: string[];
-  readingTime: string;
+  /** Formatted per language by the UI dictionary. */
+  readingMinutes: number;
 }
 
 /** An article including its raw MDX body. */
@@ -20,10 +21,9 @@ export interface Article extends ArticleMeta {
   content: string;
 }
 
-function estimateReadingTime(text: string): string {
+function estimateReadingMinutes(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  return `${minutes} min read`;
+  return Math.max(1, Math.round(words / 200));
 }
 
 function readArticle(slug: string): Article | null {
@@ -41,7 +41,7 @@ function readArticle(slug: string): Article | null {
     description: typeof data.description === "string" ? data.description : "",
     date: data.date ? new Date(data.date).toISOString() : new Date(0).toISOString(),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-    readingTime: estimateReadingTime(content),
+    readingMinutes: estimateReadingMinutes(content),
     content,
   };
 }
@@ -74,12 +74,12 @@ export function getAllArticles(): ArticleMeta[] {
     .map(readArticle)
     .filter((article): article is Article => article !== null)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-    .map(({ slug, title, description, date, tags, readingTime }) => ({
+    .map(({ slug, title, description, date, tags, readingMinutes }) => ({
       slug,
       title,
       description,
       date,
       tags,
-      readingTime,
+      readingMinutes,
     }));
 }

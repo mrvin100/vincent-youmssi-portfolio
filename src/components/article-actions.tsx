@@ -4,14 +4,25 @@ import { useState } from "react";
 import { Check, Download, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/data/routes";
+import { localizedPath, type Lang } from "@/lib/i18n";
 
 interface ArticleActionsProps {
   title: string;
   description: string;
   slug: string;
+  lang: Lang;
+  shareLabel: string;
+  copiedLabel: string;
 }
 
-export function ArticleActions({ title, description, slug }: ArticleActionsProps) {
+export function ArticleActions({
+  title,
+  description,
+  slug,
+  lang,
+  shareLabel,
+  copiedLabel,
+}: ArticleActionsProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleShare() {
@@ -22,7 +33,7 @@ export function ArticleActions({ title, description, slug }: ArticleActionsProps
       try {
         await navigator.share({ title, text: description, url });
       } catch {
-        // User dismissed the share sheet — nothing to do.
+        // User dismissed the share sheet: nothing to do.
       }
       return;
     }
@@ -33,7 +44,7 @@ export function ArticleActions({ title, description, slug }: ArticleActionsProps
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard unavailable (e.g. insecure context) — silently ignore.
+      // Clipboard unavailable (e.g. insecure context): silently ignore.
     }
   }
 
@@ -41,11 +52,14 @@ export function ArticleActions({ title, description, slug }: ArticleActionsProps
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="outline" size="sm" onClick={handleShare}>
         {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
-        {copied ? "Link copied" : "Share"}
+        {copied ? copiedLabel : shareLabel}
       </Button>
 
       <Button asChild variant="outline" size="sm">
-        <a href={`${ROUTES.ARTICLES}/${slug}/download`} download={`${slug}.mdx`}>
+        <a
+          href={localizedPath(`${ROUTES.ARTICLES}/${slug}/download`, lang)}
+          download={`${slug}.mdx`}
+        >
           <Download className="size-4" />
           .mdx
         </a>
