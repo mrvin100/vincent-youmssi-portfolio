@@ -1,20 +1,17 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    return <Button variant="ghost" size="icon" className="h-8 w-8" />;
-  }
-
+  // The rendered markup deliberately does not depend on the resolved theme:
+  // the server cannot know it, and branching on it here would either mismatch
+  // during hydration or need a mount flag to paper over it. CSS picks the icon
+  // from the `dark` class next-themes sets on <html>, and the click handler
+  // only runs on the client, where the resolved theme is known.
   return (
     <Button
       variant="ghost"
@@ -22,11 +19,8 @@ export function ThemeToggle() {
       className="h-8 w-8"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      {resolvedTheme === "dark" ? (
-        <Sun className="h-4 w-4" />
-      ) : (
-        <Moon className="h-4 w-4" />
-      )}
+      <Sun className="hidden h-4 w-4 dark:block" />
+      <Moon className="h-4 w-4 dark:hidden" />
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
