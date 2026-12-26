@@ -1,30 +1,32 @@
+import type { LocalizedText } from "@/lib/i18n";
+
 export interface SkillGroup {
-  category: string;
-  items: string[];
+  category: LocalizedText;
+  items: LocalizedText[];
 }
 
 export const skills: SkillGroup[] = [
   {
-    category: "Engineering",
+    category: { en: "Engineering", fr: "Ingénierie" },
     items: [
-      "Software Engineer",
-      "Associate Project Manager",
+      { en: "Software Engineer", fr: "Ingénieur Logiciel" },
+      { en: "Associate Project Manager", fr: "Chef de Projet Associé" },
     ],
   },
   {
-    category: "Digital Marketing",
+    category: { en: "Digital Marketing", fr: "Marketing Digital" },
     items: [
-      "Content Creator on LinkedIn",
-      "Associate Marketing Strategist",
+      { en: "Content Creator on LinkedIn", fr: "Créateur de contenu sur LinkedIn" },
+      { en: "Associate Marketing Strategist", fr: "Stratège Marketing Associé" },
     ],
   },
   {
-    category: "Soft Skills",
+    category: { en: "Soft Skills", fr: "Compétences Humaines" },
     items: [
-      "Problem Solving",
-      "Communication",
-      "Team Collaboration",
-      "Imagination",
+      { en: "Problem Solving", fr: "Résolution de problèmes" },
+      { en: "Communication", fr: "Communication" },
+      { en: "Team Collaboration", fr: "Travail en équipe" },
+      { en: "Imagination", fr: "Imagination" },
     ],
   },
 ];

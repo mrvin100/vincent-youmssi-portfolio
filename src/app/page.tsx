@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { personal } from "@/data/personal";
+import { t } from "@/lib/i18n";
 import { HOME_NAV_ITEMS } from "@/data/routes";
 
 export default function Home() {
@@ -9,9 +10,9 @@ export default function Home() {
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           {personal.name}
         </h1>
-        <p className="text-muted-foreground">{personal.title}</p>
+        <p className="text-muted-foreground">{t(personal.title)}</p>
       </div>
-      <p className="leading-relaxed text-muted-foreground">{personal.bio}</p>
+      <p className="leading-relaxed text-muted-foreground">{t(personal.bio)}</p>
       <nav className="flex flex-col gap-2">
         {HOME_NAV_ITEMS.map((item) => (
           <Link

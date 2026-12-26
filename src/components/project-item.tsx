@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/projects";
+import { t } from "@/lib/i18n";
 
 const badgeVariant: Record<Project["type"], "default" | "secondary" | "outline"> = {
   Personal: "default",
@@ -24,7 +25,7 @@ export function ProjectItem({ item }: { item: Project }) {
             <Badge variant={badgeVariant[item.type]}>{item.type}</Badge>
           </div>
           <p className="text-sm text-muted-foreground">
-            {item.role} · {item.period}
+            {t(item.role)} · {t(item.period)}
           </p>
         </div>
       </AccordionTrigger>
@@ -33,7 +34,7 @@ export function ProjectItem({ item }: { item: Project }) {
           {item.description.length > 0 && (
             <ul className="list-inside list-disc space-y-1 text-muted-foreground">
               {item.description.map((point, i) => (
-                <li key={i}>{point}</li>
+                <li key={i}>{t(point)}</li>
               ))}
             </ul>
           )}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RelatedNav } from "@/components/related-nav";
 import { education } from "@/data/education";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/data/routes";
 
 export const metadata: Metadata = {
@@ -20,11 +21,11 @@ export default function EducationPage() {
       <div className="divide-y divide-border">
         {education.map((item) => (
           <article key={item.institution} className="flex flex-col gap-1 py-4">
-            <h3 className="font-semibold text-foreground">{item.degree}</h3>
+            <h3 className="font-semibold text-foreground">{t(item.degree)}</h3>
             <p className="text-muted-foreground">{item.institution}</p>
             <p className="text-sm text-muted-foreground/70">
               {item.location}
-              {item.period && ` · ${item.period}`}
+              {item.period && ` · ${t(item.period)}`}
             </p>
           </article>
         ))}
