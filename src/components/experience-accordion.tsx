@@ -2,9 +2,9 @@
 
 import { Accordion } from "@/components/ui/accordion";
 import { ExperienceItem } from "@/components/experience-item";
-import type { Experience } from "@/data/experience";
+import type { ResolvedExperience } from "@/lib/resolve";
 
-export function ExperienceAccordion({ items }: { items: Experience[] }) {
+export function ExperienceAccordion({ items }: { items: ResolvedExperience[] }) {
   return (
     <Accordion type="single" collapsible className="w-full">
       {items.map((item) => (

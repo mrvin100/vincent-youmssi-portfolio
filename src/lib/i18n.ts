@@ -35,3 +35,40 @@ export function tAll<T>(values: readonly Localized<T>[], lang: Lang = DEFAULT_LA
 export function isLang(value: string | null | undefined): value is Lang {
   return !!value && (LANGS as readonly string[]).includes(value);
 }
+
+/**
+ * English lives at the root (/about) and French takes a prefix (/fr/about), so
+ * every URL that existed before this became bilingual still resolves.
+ */
+export function localizedPath(path: string, lang: Lang): string {
+  if (lang === DEFAULT_LANG) return path;
+  return path === "/" ? `/${lang}` : `/${lang}${path}`;
+}
+
+/**
+ * The locale-free path: "/fr/about", "/en/about" and "/about" all give
+ * "/about". The default language is stripped too, because the proxy rewrites
+ * unprefixed requests onto it, so usePathname() in a client component sees
+ * "/en/about" even though the address bar shows "/about".
+ */
+export function stripLang(path: string): string {
+  for (const lang of LANGS) {
+    if (path === `/${lang}`) return "/";
+    if (path.startsWith(`/${lang}/`)) return path.slice(lang.length + 1);
+  }
+  return path;
+}
+
+/** The other language, for a two-language toggle. */
+export function otherLang(lang: Lang): Lang {
+  return lang === "en" ? "fr" : "en";
+}
+
+/**
+ * Coerce a route param to a language. The [lang] layout 404s on anything
+ * unknown and generateStaticParams only emits real locales, so this is a
+ * total function rather than a validation step.
+ */
+export function toLang(value: string | undefined): Lang {
+  return isLang(value) ? value : DEFAULT_LANG;
+}
