@@ -4,6 +4,12 @@ export type Lang = (typeof LANGS)[number];
 
 export const DEFAULT_LANG: Lang = "en";
 
+/** Each language in its own words, so a reader recognises their own. */
+export const LANG_NAMES: Record<Lang, string> = {
+  en: "English",
+  fr: "Français",
+};
+
 /**
  * A value that may be translated. A bare value means "same in every language",
  * so untranslated data stays valid without a wrapper object.
