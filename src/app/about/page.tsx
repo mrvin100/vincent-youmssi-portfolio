@@ -4,7 +4,10 @@ import { SkillGroup } from "@/components/skill-group";
 import { RelatedNav } from "@/components/related-nav";
 import { personal } from "@/data/personal";
 import { skills } from "@/data/skills";
+import { experience } from "@/data/experience";
 import { ROUTES } from "@/data/routes";
+import { t } from "@/lib/i18n";
+import { getYearsOfExperienceLabel } from "@/lib/experience-years";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,6 +16,14 @@ export const metadata: Metadata = {
     canonical: ROUTES.ABOUT,
   },
 };
+
+/** Distinct employers, so the figure follows the data instead of being retyped.
+ *  Community organisations are not counted as companies. */
+const companies = new Set(
+  experience
+    .filter((item) => t(item.type, "en") !== "Community")
+    .map((item) => item.company),
+).size;
 
 export default function AboutPage() {
   return (
@@ -24,17 +35,17 @@ export default function AboutPage() {
         <p className="text-muted-foreground">{personal.location}</p>
       </div>
 
-      <p className="leading-relaxed text-muted-foreground">{personal.aboutBio}</p>
+      <p className="leading-relaxed text-muted-foreground">{t(personal.aboutBio)}</p>
 
       <div className="flex gap-8 text-sm">
         <div>
           <p className="text-2xl font-bold text-foreground">
-            {personal.yearsOfExp}
+            {getYearsOfExperienceLabel()}
           </p>
           <p className="text-muted-foreground">Years experience</p>
         </div>
         <div>
-          <p className="text-2xl font-bold text-foreground">6+</p>
+          <p className="text-2xl font-bold text-foreground">{companies}+</p>
           <p className="text-muted-foreground">Companies</p>
         </div>
       </div>
@@ -46,7 +57,7 @@ export default function AboutPage() {
           Positions & Profiles
         </h2>
         {skills.map((group) => (
-          <SkillGroup key={group.category} group={group} />
+          <SkillGroup key={t(group.category)} group={group} />
         ))}
       </div>
 
@@ -56,22 +67,24 @@ export default function AboutPage() {
         <div>
           <h2 className="mb-2 font-semibold text-foreground">Languages</h2>
           <ul className="space-y-1 text-muted-foreground">
-            {personal.languages.map((lang) => (
-              <li key={lang}>{lang}</li>
-            ))}
+            {personal.languages.map((lang) => {
+              const label = t(lang);
+              return <li key={label}>{label}</li>;
+            })}
           </ul>
         </div>
         <div>
           <h2 className="mb-2 font-semibold text-foreground">Hobbies</h2>
           <ul className="space-y-1 text-muted-foreground">
-            {personal.hobbies.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
+            {personal.hobbies.map((hobby) => {
+              const label = t(hobby);
+              return <li key={label}>{label}</li>;
+            })}
           </ul>
         </div>
       </div>
 
-      <p className="text-sm text-muted-foreground/60">
+      <p className="flex gap-3 text-sm text-muted-foreground/60">
         <a
           href={personal.cvLink}
           target="_blank"
@@ -79,6 +92,14 @@ export default function AboutPage() {
           className="underline underline-offset-4 hover:text-muted-foreground"
         >
           Resume
+        </a>
+        <a
+          href="/resume.pdf?lang=fr"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 hover:text-muted-foreground"
+        >
+          CV (français)
         </a>
       </p>
 

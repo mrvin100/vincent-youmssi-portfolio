@@ -1,27 +1,35 @@
+import type { LocalizedText } from "@/lib/i18n";
+
 export interface Education {
-  degree: string;
+  degree: LocalizedText;
   institution: string;
   location: string;
-  period: string;
+  period: LocalizedText;
 }
 
 export const education: Education[] = [
   {
-    degree: "Software Engineering",
-    institution: "PKFokam Institute of Excellence",
+    degree: { en: "Software Engineering", fr: "Génie Logiciel" },
+    institution: "PKFokam Institute of Excellence (KFOKAM 48)",
     location: "Tradex Emana, Yaoundé, Cameroon",
-    period: "Jun 2023 – Now",
+    period: { en: "Jun 2023 – Now", fr: "Juin 2023 – Présent" },
   },
   {
-    degree: "University Diploma of Technology in Automation and Industrial Computing",
+    degree: {
+      en: "University Diploma of Technology in Automation and Industrial Computing",
+      fr: "Diplôme Universitaire de Technologie en Automatisme et Informatique Industrielle",
+    },
     institution: "Fotso Victor University Institute of Technology",
     location: "Nkouo, Bandjoun, Cameroon",
-    period: "Jun 2022",
+    period: { en: "Jun 2022", fr: "Juin 2022" },
   },
   {
-    degree: "Hight School Dimploma — Mathematics and Physical Sciences",
+    degree: {
+      en: "High School Diploma, Mathematics and Physical Sciences",
+      fr: "Baccalauréat, Mathématiques et Sciences Physiques",
+    },
     institution: "Ndogpassi High School",
     location: "Entrée Lycée, Douala, Cameroon",
-    period: "Jul 2020",
+    period: { en: "Jul 2020", fr: "Juil. 2020" },
   },
 ];

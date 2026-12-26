@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { personal } from "@/data/personal";
+import { t } from "@/lib/i18n";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,10 +21,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vincent-youmssi-portfolio.vercel.app"),
   applicationName: personal.name,
   title: {
-    default: `${personal.name} — ${personal.title}`,
+    default: `${personal.name} — ${t(personal.title)}`,
     template: `%s | ${personal.name}`,
   },
-  description: personal.bio,
+  description: t(personal.bio),
   keywords: [
     "Vincent Youmssi",
     "Software Engineer",
@@ -60,8 +61,8 @@ export const metadata: Metadata = {
     apple: "/stickers_your_code.webp",
   },
   openGraph: {
-    title: `${personal.name} — ${personal.title}`,
-    description: personal.bio,
+    title: `${personal.name} — ${t(personal.title)}`,
+    description: t(personal.bio),
     url: "https://vincent-youmssi-portfolio.vercel.app",
     siteName: personal.name,
     locale: "en_US",
@@ -71,14 +72,14 @@ export const metadata: Metadata = {
         url: "/stickers_your_code.webp",
         width: 1200,
         height: 630,
-        alt: `${personal.name} — ${personal.title}`,
+        alt: `${personal.name} — ${t(personal.title)}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${personal.name} — ${personal.title}`,
-    description: personal.bio,
+    title: `${personal.name} — ${t(personal.title)}`,
+    description: t(personal.bio),
     images: ["/stickers_your_code.webp"],
   },
   robots: {
@@ -125,7 +126,7 @@ export default function RootLayout({
                 "@type": "Person",
                 name: personal.name,
                 jobTitle: personal.title,
-                description: personal.bio,
+                description: t(personal.bio),
                 url: "https://vincent-youmssi-portfolio.vercel.app",
                 image: "https://vincent-youmssi-portfolio.vercel.app/stickers_your_code.webp",
                 address: {

@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import type { CertificationGroup } from "@/data/certifications";
+import { t } from "@/lib/i18n";
 
 export function CertificationGroupItem({ group }: { group: CertificationGroup }) {
   const count = group.certifications.length;
@@ -53,7 +54,17 @@ export function CertificationGroupItem({ group }: { group: CertificationGroup })
                 )}
               </div>
               {cert.summary && (
-                <p className="text-sm text-muted-foreground">{cert.summary}</p>
+                <p className="text-sm text-muted-foreground">{t(cert.summary)}</p>
+              )}
+              {cert.demoUrl && (
+                <a
+                  href={cert.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  {cert.demoLabel ?? "Demo"}
+                </a>
               )}
             </li>
           ))}

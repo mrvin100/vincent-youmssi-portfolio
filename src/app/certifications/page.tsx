@@ -7,7 +7,7 @@ import { ROUTES } from "@/data/routes";
 export const metadata: Metadata = {
   title: "Certifications",
   description:
-    "Professional certifications of Vincent Youmssi, including AWS AI & ML Scholars 2026 (Future AWS Agentic Engineer), freeCodeCamp, Microsoft Learn TypeScript paths, and hackathon participations.",
+    "Professional certifications of Vincent Youmssi, including the AWS AI Practitioner Challenge (AWS AI & ML Scholars 2026), freeCodeCamp, Microsoft Learn TypeScript paths, and hackathon participations.",
   alternates: {
     canonical: ROUTES.CERTIFICATIONS,
   },
