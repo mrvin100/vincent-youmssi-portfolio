@@ -141,6 +141,7 @@ export const experience: Experience[] = [
       },
     ],
     tech: ["Next.js", "TypeScript", "TailwindCSS", "shadcn/ui", "Prisma ORM", "Zustand", "TanStack Query", "Webhook", "v0", "Cursor"],
+    onResume: false,
   },
   {
     role: { en: "Frontend Web Developer", fr: "Développeur Web Frontend" },
