@@ -6,6 +6,7 @@ import {
   View,
   Link,
   StyleSheet,
+  Font,
 } from "@react-pdf/renderer";
 
 import { personal, socialUrls } from "@/data/personal";
@@ -17,6 +18,10 @@ import { resumeConfig, variantFocus, type ResumeVariant } from "@/data/resume";
 import { t, type Lang, DEFAULT_LANG } from "@/lib/i18n";
 import { getYearsOfExperience } from "@/lib/experience-years";
 
+// react-pdf hyphenates by default, which at this size produced breaks like
+// "Imag-ination" and "Collabora-tion". Returning the word whole disables it.
+Font.registerHyphenationCallback((word) => [word]);
+
 const COLORS = {
   text: "#1a1a1a",
   muted: "#555555",
@@ -24,60 +29,91 @@ const COLORS = {
   rule: "#d4d4d4",
 };
 
+/**
+ * Every measurement that decides how much fits on a page, in one place.
+ * Tuned so the resume lands on a single sheet: recruiters skim, and a second
+ * page that holds only the tail of the skills block reads as overflow.
+ * Body text stays at 8pt, which is the floor for comfortable print.
+ */
+const METRICS = {
+  pagePaddingY: 26,
+  pagePaddingX: 34,
+  body: 8,
+  lineHeight: 1.28,
+  name: 15,
+  small: 7.6,
+  tech: 7.2,
+  sectionGap: 9,
+  sectionTitle: 8.6,
+  sectionTitleGap: 4.5,
+  entryGap: 5,
+  entryTitle: 8.8,
+  bulletGap: 1.6,
+};
+
 const styles = StyleSheet.create({
   page: {
-    paddingTop: 34,
-    paddingBottom: 34,
-    paddingHorizontal: 42,
+    paddingTop: METRICS.pagePaddingY,
+    paddingBottom: METRICS.pagePaddingY,
+    paddingHorizontal: METRICS.pagePaddingX,
     fontFamily: "Helvetica",
-    fontSize: 9,
+    fontSize: METRICS.body,
     color: COLORS.text,
-    lineHeight: 1.45,
+    lineHeight: METRICS.lineHeight,
   },
 
   name: {
     fontFamily: "Helvetica-Bold",
-    fontSize: 18,
+    fontSize: METRICS.name,
     letterSpacing: 0.6,
     textTransform: "uppercase",
   },
   contactRow: {
     flexDirection: "row",
     flexWrap: "wrap",
-    marginTop: 4,
-    fontSize: 8.5,
+    marginTop: 3,
+    fontSize: METRICS.small,
     color: COLORS.muted,
   },
   contactSep: { color: COLORS.faint, marginHorizontal: 4 },
   link: { color: COLORS.muted, textDecoration: "none" },
 
-  section: { marginTop: 14 },
+  section: { marginTop: METRICS.sectionGap },
   sectionTitle: {
     fontFamily: "Helvetica-Bold",
-    fontSize: 9.5,
+    fontSize: METRICS.sectionTitle,
     letterSpacing: 1.1,
     textTransform: "uppercase",
-    paddingBottom: 3,
+    paddingBottom: 2,
     borderBottomWidth: 0.8,
     borderBottomColor: COLORS.rule,
-    marginBottom: 7,
+    marginBottom: METRICS.sectionTitleGap,
   },
 
-  entry: { marginBottom: 8 },
+  entry: { marginBottom: METRICS.entryGap },
   entryHead: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
   },
-  entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 9.5, flexShrink: 1 },
-  entryPeriod: { fontSize: 8.5, color: COLORS.muted, flexShrink: 0, paddingLeft: 8 },
-  entryMeta: { fontSize: 8.5, color: COLORS.muted, marginTop: 0.5 },
+  entryTitle: {
+    fontFamily: "Helvetica-Bold",
+    fontSize: METRICS.entryTitle,
+    flexShrink: 1,
+  },
+  entryPeriod: {
+    fontSize: METRICS.small,
+    color: COLORS.muted,
+    flexShrink: 0,
+    paddingLeft: 8,
+  },
+  entryMeta: { fontSize: METRICS.small, color: COLORS.muted, marginTop: 0.5 },
 
-  bulletRow: { flexDirection: "row", marginTop: 2.5 },
-  bulletMark: { width: 8, color: COLORS.muted },
+  bulletRow: { flexDirection: "row", marginTop: METRICS.bulletGap },
+  bulletMark: { width: 7, color: COLORS.muted },
   bulletText: { flex: 1, textAlign: "justify" },
 
-  tech: { fontSize: 8, color: COLORS.faint, marginTop: 2.5 },
+  tech: { fontSize: METRICS.tech, color: COLORS.faint, marginTop: METRICS.bulletGap },
 
   twoCol: { flexDirection: "row", gap: 24 },
   col: { flex: 1 },
@@ -226,7 +262,8 @@ export function ResumeDocument({
                   </Link>
                 )}
               </Text>
-              {item.description.slice(0, 2).map((point, i) => (
+              {/* One line per project: the experience section carries the detail. */}
+              {item.description.slice(0, 1).map((point, i) => (
                 <Bullet key={i}>{t(point, lang)}</Bullet>
               ))}
               {item.subProjects && item.subProjects.length > 0 && (

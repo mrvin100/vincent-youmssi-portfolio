@@ -27,7 +27,8 @@ export interface ResumeConfig {
   };
   /** Maximum experience entries printed, newest first. */
   maxExperience: number;
-  /** Maximum project entries printed, newest first. */
+  /** Maximum project entries printed, newest first. Two keeps the
+   *  resume on one page; see METRICS in src/lib/resume-document.tsx. */
   maxProjects: number;
   /** Tech keywords dropped from the PDF to keep lines readable. */
   maxTechPerEntry: number;
@@ -52,7 +53,7 @@ export const resumeConfig: ResumeConfig = {
     portfolio: { en: "Portfolio", fr: "Portfolio" },
   },
   maxExperience: 5,
-  maxProjects: 3,
+  maxProjects: 2,
   maxTechPerEntry: 10,
 };
 
