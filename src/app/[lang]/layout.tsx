@@ -126,13 +126,21 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} mx-auto max-w-2xl px-6 font-sans antialiased`}
-      >
+      {/*
+        The centred column is a wrapper, not <body>. While a Radix overlay is
+        open, react-remove-scroll-bar writes `margin-left: 0`, `margin-right`
+        and both paddings onto body to compensate for the hidden scrollbar,
+        which would fight mx-auto and px-6 and visibly reflow the page. Body
+        is also where portals mount, so keeping it full width leaves menus
+        free of the column's max-width.
+      */}
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <ThemeProvider>
-          <Nav lang={lang} />
-          <main className="min-h-[calc(100vh-12rem)] py-8">{children}</main>
-          <Footer />
+          <div className="mx-auto max-w-2xl px-6">
+            <Nav lang={lang} />
+            <main className="min-h-[calc(100vh-12rem)] py-8">{children}</main>
+            <Footer />
+          </div>
         </ThemeProvider>
         <script
           type="application/ld+json"
